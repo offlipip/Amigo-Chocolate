@@ -913,23 +913,27 @@ var Caixa3D = (function () {
     cetimLaco.opacity=1; cetimLaco.transparent=false;
     cetimLaco.roughness=.48; cetimLaco.clearcoat=.02;
     cetimLaco.envMapIntensity=.40;
-    /* A orientação do laço recebe mais luz do que a faixa vertical.
-       Comprimir os reflexos claros SOMENTE no laço, preservando o dourado âmbar
-       da faixa da embalagem. Rampa em espaço linear antes da conversão sRGB. */
+    /* V4: dourado cobre/âmbar amostrado da faixa ORIGINAL da caixa.
+       Paleta sRGB de referência: sombra #824108, centro #B36B15,
+       reflexo #D18C28, brilho máximo #DDA34D.
+       A rampa é linearizada para o outputEncoding sRGB do renderer.
+       Somente a cor do laço muda, sem alterar geometria ou movimento. */
     function douradoCetim(mat){
       mat.onBeforeCompile=function(shader){
         shader.fragmentShader=shader.fragmentShader.replace('#include <tonemapping_fragment>',[
           '#include <tonemapping_fragment>',
           'float acLum = clamp(dot(gl_FragColor.rgb, vec3(0.2126,0.7152,0.0722)),0.0,1.0);',
-          'vec3 acDark = vec3(0.092,0.032,0.003);',
-          'vec3 acMid = vec3(0.63,0.30,0.027);',
-          'vec3 acHigh = vec3(0.91,0.57,0.105);',
-          'vec3 acGold = mix(acDark, acMid, smoothstep(0.0,0.55,acLum));',
-          'acGold = mix(acGold, acHigh, smoothstep(0.48,1.0,acLum));',
+          'vec3 acDark = vec3(0.223228,0.052861,0.002428);',
+          'vec3 acMid = vec3(0.450786,0.147027,0.007499);',
+          'vec3 acHigh = vec3(0.637597,0.262251,0.021219);',
+          'vec3 acShine = vec3(0.723055,0.366253,0.074214);',
+          'vec3 acGold = mix(acDark, acMid, smoothstep(0.04,0.55,acLum));',
+          'acGold = mix(acGold, acHigh, smoothstep(0.55,0.91,acLum));',
+          'acGold = mix(acGold, acShine, smoothstep(0.91,1.0,acLum));',
           'gl_FragColor.rgb = acGold;'
         ].join('\n'));
       };
-      mat.customProgramCacheKey=function(){return 'ac-satin-gold-v3';};
+      mat.customProgramCacheKey=function(){return 'ac-satin-gold-v4';};
     }
     douradoCetim(cetimLaco);
     fitaA=new Fita(96,LARG,cetimLaco,true);fitaB=new Fita(96,LARG,cetimLaco,true);
