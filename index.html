@@ -401,7 +401,21 @@ function iniciarFundo() {
 
 var Som = (function () {
   var ctx = null, ligado = false;
-  try { ligado = localStorage.getItem('ac-som') === '1'; } catch (e) {}
+  ligado = true;
+  try { if (localStorage.getItem('ac-som') === '0') ligado = false; } catch (e) {}
+  var mus = null, fadeT = 0;
+  function musica(on) {
+    if (!on && !mus) return;
+    if (!mus) { mus = new Audio(MIDIA + 'audio/musica.m4a'); mus.loop = true; mus.preload = 'auto'; mus.volume = 0; }
+    clearInterval(fadeT);
+    if (on) {
+      if (!mus.paused) { try { mus.volume = .4; } catch (e) {} return; }
+      var p = mus.play(); if (p && p.catch) p.catch(function () {});
+      fadeT = setInterval(function () { try { mus.volume = Math.min(.4, mus.volume + .02); if (mus.volume >= .4) clearInterval(fadeT); } catch (e) { clearInterval(fadeT); } }, 80);
+    } else {
+      fadeT = setInterval(function () { try { mus.volume = Math.max(0, mus.volume - .05); } catch (e) { mus.volume = 0; } if (mus.volume <= .01) { clearInterval(fadeT); mus.pause(); } }, 40);
+    }
+  }
   function ac() { if (!ctx) { var A = window.AudioContext || window.webkitAudioContext; if (A) ctx = new A(); } if (ctx && ctx.state === 'suspended') ctx.resume(); return ctx; }
   function ruido(dur, freq, q, vol, tipo, quando) {
     var c = ac(); if (!c) return; var t = c.currentTime + (quando || 0);
@@ -420,7 +434,8 @@ var Som = (function () {
   }
   var api = {
     ligado: function () { return ligado; },
-    alternar: function () { ligado = !ligado; try { localStorage.setItem('ac-som', ligado ? '1' : '0'); } catch (e) {} if (ligado) { ac(); api.toque(); } return ligado; },
+    alternar: function () { ligado = !ligado; try { localStorage.setItem('ac-som', ligado ? '1' : '0'); } catch (e) {} if (ligado) { ac(); api.toque(); } musica(ligado); return ligado; },
+    musica: musica,
     toque: function () { if (!ligado) return; tom(880, .12, .05); tom(1320, .18, .03, .04); },
     papel: function () { if (!ligado) return; for (var i = 0; i < 7; i++) ruido(.08 + Math.random() * .1, 2500 + Math.random() * 3500, 1.4, .07, 'bandpass', i * .07 + Math.random() * .03); },
     fita: function () { if (!ligado) return; var f = ruido(.7, 1200, 3, .06, 'bandpass'); if (f) f.frequency.exponentialRampToValueAtTime(5200, ac().currentTime + .65); },
@@ -432,6 +447,8 @@ var Som = (function () {
 })();
 function atualizaSom() { var on = Som.ligado(); $('som').classList.toggle('mudo', !on); $('som').setAttribute('aria-pressed', on); $('som').setAttribute('aria-label', on ? 'Desativar sons' : 'Ativar sons'); }
 $('som').onclick = function () { Som.alternar(); atualizaSom(); };
+['touchstart', 'pointerdown', 'click', 'keydown'].forEach(function (ev) { document.addEventListener(ev, function () { if (Som.ligado()) Som.musica(true); }, { passive: true }); });
+document.addEventListener('visibilitychange', function () { Som.musica(!document.hidden && Som.ligado()); });
 atualizaSom();
 
 function faiscas(origem, n) {
