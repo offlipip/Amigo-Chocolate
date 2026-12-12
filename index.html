@@ -36,14 +36,6 @@ body.foco .veu{background-color:rgba(10,4,2,.55)}
 <div class="veu" aria-hidden="true"></div>
 <canvas class="brilhos" id="brilhos" aria-hidden="true"></canvas>
 
-<style>
-.borda{position:fixed;z-index:2;pointer-events:none;bottom:-18px;width:min(46vw,190px);filter:drop-shadow(0 14px 20px rgba(0,0,0,.6))}
-.borda img{display:block;width:100%;height:auto}
-.borda.b1{left:-22px;transform:rotate(8deg)}
-.borda.b2{right:-22px;transform:scaleX(-1) rotate(10deg)}
-@media (min-width:900px){.borda{width:300px;bottom:-30px}.borda.b1{left:2%}.borda.b2{right:2%}}
-body.nao-bordas .borda{opacity:0;transition:opacity .4s}
-</style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <radialGradient id="trufa" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#9a5b3d"/><stop offset=".45" stop-color="#4f2717"/><stop offset="1" stop-color="#1c0a05"/></radialGradient>
@@ -62,8 +54,6 @@ body.nao-bordas .borda{opacity:0;transition:opacity .4s}
     <symbol id="barraBorda" viewBox="0 0 200 160"><g transform="rotate(-8 100 80)"><rect x="10" y="30" width="170" height="100" rx="10" fill="url(#barraG)"/><g fill="url(#gomoG)" stroke="#2a130a" stroke-width="2"><rect x="18" y="38" width="50" height="40" rx="5"/><rect x="72" y="38" width="50" height="40" rx="5"/><rect x="126" y="38" width="46" height="40" rx="5"/><rect x="18" y="82" width="50" height="40" rx="5"/><rect x="72" y="82" width="50" height="40" rx="5"/><rect x="126" y="82" width="46" height="40" rx="5"/></g><use href="#cacau" x="32" y="44" width="22" height="28" color="#a8673f"/><use href="#cacau" x="86" y="88" width="22" height="28" color="#a8673f"/><path d="M22 42h40M76 42h40" stroke="#fff" stroke-width="2" opacity=".18"/></g></symbol>
   </defs>
 </svg>
-<div class="borda b1" aria-hidden="true"><img src="https://offlipip.github.io/Amigo-Chocolate/arte/fragmentos.webp" alt=""></div>
-<div class="borda b2" aria-hidden="true"><img src="https://offlipip.github.io/Amigo-Chocolate/arte/fragmentos.webp" alt=""></div>
 
 <style>
 .som{position:fixed;top:12px;right:12px;z-index:20;width:48px;height:48px;border-radius:50%;border:1px solid rgba(221,184,115,.55);background:rgba(35,18,13,.65);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--ouro);display:grid;place-items:center;cursor:pointer}
@@ -266,9 +256,11 @@ input[type=date]{color-scheme:dark;min-height:52px}
 #revelar .tt{font:800 1.9rem var(--titulo);color:#fff1da;text-shadow:0 3px 14px rgba(0,0,0,.9);transition:opacity .4s}
 #revelar .st{color:var(--suave);text-shadow:0 2px 10px #000;margin-top:4px;transition:opacity .4s}
 .cena3d{position:relative;width:100%;height:min(62vh,520px);min-height:380px;margin-top:6px;cursor:pointer;touch-action:manipulation}
-.cena3d canvas,.cena3d video{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cena3d video{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cena3d canvas{position:absolute;left:0;right:0;bottom:0;top:-170px;width:100%;height:calc(100% + 170px);display:block;pointer-events:none}
 .cena3d video{object-fit:contain}
-.cena3d canvas{-webkit-mask-image:radial-gradient(ellipse 75% 70% at 50% 45%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 75% 70% at 50% 45%,#000 55%,transparent 100%)}
+.cena3d canvas{-webkit-mask-image:radial-gradient(ellipse 80% 82% at 50% 58%,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse 80% 82% at 50% 58%,#000 58%,transparent 100%)}
+@media (min-width:800px){.cena3d canvas{left:-160px;right:-160px;width:calc(100% + 320px);-webkit-mask-image:radial-gradient(ellipse 50% 82% at 50% 58%,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse 50% 82% at 50% 58%,#000 58%,transparent 100%)}}
 .cartao{position:absolute;left:50%;top:6%;width:min(260px,72%);transform:translate(-50%,46%) scale(.35);opacity:0;pointer-events:none;padding:44px 18px 22px;border-radius:14px;background:linear-gradient(170deg,#fffaf0,#f6e7cc 60%,#ead2a8);color:#2a140a;box-shadow:0 30px 50px -16px rgba(0,0,0,.9),0 0 60px rgba(255,214,140,.35);transition:transform 1s cubic-bezier(.2,.9,.25,1),opacity .6s;z-index:3}
 .cartao::before{content:"";position:absolute;inset:8px;border:1.5px solid #c99a4c;border-radius:9px;pointer-events:none}
 .cartao::after{content:"";position:absolute;inset:12px;border:1px solid rgba(201,154,76,.45);border-radius:7px;pointer-events:none}
@@ -283,6 +275,7 @@ input[type=date]{color-scheme:dark;min-height:52px}
 .depois{display:grid;gap:10px;margin-top:6px;opacity:0;transition:opacity .6s}
 .depois.ver{opacity:1}
 #combRev{color:var(--suave);text-shadow:0 2px 8px #000}
+#revelar .tt,#revelar .st{position:relative;z-index:3}
 </style>
 <section id="revelar" hidden>
   <p class="tt" id="revTitulo">Sua surpresa está pronta!</p>
@@ -346,7 +339,6 @@ function mostrar(id) {
   telas.forEach(function (t) { $(t).hidden = t !== id; });
   $('progresso').hidden = id !== 'criar';
   $('logo').classList.toggle('mini', id !== 'intro');
-  document.body.classList.toggle('nao-bordas', id === 'revelar' && celular);
   if (id !== 'revelar') pararCaixa();
 }
 function avatar(nome) {
@@ -685,7 +677,7 @@ var CaixaVideo = {
 
 var Caixa3D = (function () {
   var T, ren, cena, cam, relogio, raf = 0, montado = false, el3d;
-  var grupo, tampaPiv, laco, fitas = [], luzIn, brilhoIn, frag = [], bombons = [], pts, ptsVel, chaoBase, chaoGeo;
+  var grupo, tampaPiv, fitaA, fitaB, no, mCetim, luzIn, brilhoIn, frag = [], bombons = [], pts, ptsVel, chaoBase, chaoGeo;
   var t0 = -1, aoRevelar = null, revelado = false, camZ0 = 7, camY0 = 2.7;
   var L = 2.6, A = 1.0, P = 1.7, AT = .38;
   function easeOut(x) { return 1 - Math.pow(1 - x, 3); }
@@ -738,6 +730,83 @@ var Caixa3D = (function () {
     return t;
   }
   function malha(geo, mat, x, y, z, alvo, sombra) { var m = new T.Mesh(geo, mat); m.position.set(x, y, z); if (sombra) { m.castShadow = true; m.receiveShadow = true; } alvo.add(m); return m; }
+
+  var LIDY = A - .06 + AT, BX = 0, BY = LIDY + .045, BZ = .1, LARG = .36, extraTopo = 0;
+  var VZ, VY;
+  function Fita(N, larg, mat) {
+    var geo = new T.BufferGeometry(), pos = new Float32Array(N * 6), uv = new Float32Array(N * 4), idx = [], i;
+    for (i = 0; i < N; i++) {
+      var u = i / (N - 1); uv[i * 4] = u; uv[i * 4 + 1] = 0; uv[i * 4 + 2] = u; uv[i * 4 + 3] = 1;
+      if (i < N - 1) { var a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+    }
+    geo.setAttribute('position', new T.BufferAttribute(pos, 3)); geo.setAttribute('uv', new T.BufferAttribute(uv, 2)); geo.setIndex(idx);
+    var mesh = new T.Mesh(geo, mat); mesh.frustumCulled = false; mesh.castShadow = true;
+    var f = { mesh: mesh, N: N, P: [], R: [], tw: new Float32Array(N), w: new Float32Array(N).fill(larg) };
+    for (i = 0; i < N; i++) { f.P.push(new T.Vector3()); f.R.push(new T.Vector3(0, 0, 1)); }
+    var tg = new T.Vector3(), n0 = new T.Vector3(), cr = new T.Vector3(), nn = new T.Vector3(), sd = new T.Vector3();
+    f.atualizar = function () {
+      for (var i = 0; i < N; i++) {
+        var p = f.P[i], a = f.P[Math.max(i - 1, 0)], b = f.P[Math.min(i + 1, N - 1)];
+        tg.copy(b).sub(a); if (tg.lengthSq() < 1e-8) tg.set(1, 0, 0); tg.normalize();
+        n0.copy(f.R[i]); n0.addScaledVector(tg, -n0.dot(tg));
+        if (n0.lengthSq() < 1e-4) { n0.set(0, 1, 0); n0.addScaledVector(tg, -tg.y); }
+        n0.normalize();
+        var th = f.tw[i]; cr.crossVectors(tg, n0);
+        nn.copy(n0).multiplyScalar(Math.cos(th)).addScaledVector(cr, Math.sin(th));
+        sd.crossVectors(tg, nn).multiplyScalar(f.w[i] / 2);
+        pos[i * 6] = p.x - sd.x; pos[i * 6 + 1] = p.y - sd.y; pos[i * 6 + 2] = p.z - sd.z;
+        pos[i * 6 + 3] = p.x + sd.x; pos[i * 6 + 4] = p.y + sd.y; pos[i * 6 + 5] = p.z + sd.z;
+      }
+      geo.attributes.position.needsUpdate = true; geo.computeVertexNormals(); geo.computeBoundingSphere();
+    };
+    return f;
+  }
+  /* laço atado: dois laços de cada lado + ponta caída sobre a tampa */
+  function atado(sx, u, af, out, ref) {
+    var k = 1 + .32 * af, l1 = .4, l2 = .68, X, Y, Z;
+    ref.set(0, 0, 1);
+    if (u < l2) {
+      var alto = u < l1, f = alto ? u / l1 : (u - l1) / (l2 - l1), ph = f * 6.2832;
+      var rx = (alto ? .74 : .5) * k, ry = (alto ? .46 : .26) * k, ang = alto ? .5 : .08;
+      var ex = rx - rx * Math.cos(ph), ey = ry * Math.sin(ph);
+      X = ex * Math.cos(ang) - ey * Math.sin(ang); Y = ex * Math.sin(ang) + ey * Math.cos(ang);
+      Z = .09 * Math.sin(ph / 2) + (alto ? .03 : 0) - .22 * Math.pow(Math.sin(ph / 2), 2) * (alto ? 1 : .5);
+    } else {
+      var g = (u - l2) / (1 - l2);
+      X = .08 + 1.05 * g * (1 + .25 * af); Y = -.02 - .0 * g; Z = .02 + .42 * g;
+      var sm = Math.min(1, g * 2.2); ref.set(0, sm, 1 - sm);
+    }
+    out.set(BX + X * sx, Math.max(BY + Y, LIDY + .02), BZ + Z);
+  }
+  /* fita solta no ar: sobe em S, com ondas e torção */
+  function livre(sx, u, a, tt, out) {
+    var lift = 1.5 * Math.pow(fase(a, 1.2, 3.3), 1.5);
+    out.set(BX + sx * (.2 + 1.75 * u) + sx * .12 * u * Math.sin(u * 6 - tt * 3),
+      BY + .02 + lift + 1.15 * Math.sin(u * 2.8) + .34 * u * Math.sin(u * 8 - tt * 4.5),
+      BZ + .6 * u * Math.sin(u * 5.2 - tt * 3.2 + (sx > 0 ? 1.8 : 0)));
+  }
+  function arco(a, tt) {
+    var af = a < 0 ? 0 : fase(a, .3, .9);
+    var tremor = a < 0 ? 0 : Math.sin(a * 26) * .014 * (1 - fase(a, .5, .8));
+    var pA = new T.Vector3(), pB = new T.Vector3(), rA = new T.Vector3();
+    [fitaA, fitaB].forEach(function (f, q) {
+      var sx = q ? 1 : -1;
+      for (var i = 0; i < f.N; i++) {
+        var u = i / (f.N - 1);
+        atado(sx, u, af, pA, rA);
+        var m = a < 0 ? 0 : easeInOut(fase(a, .7 + (1 - u) * .4, 1.6 + (1 - u) * .4));
+        if (m > 0) { livre(sx, u, a, tt, pB); pA.lerp(pB, m); rA.lerp(VZ, m); }
+        pA.y += tremor * (u < .68 ? 1 : 0);
+        f.P[i].copy(pA); f.R[i].copy(rA);
+        f.tw[i] = m * (sx * u * 4.2 + Math.sin(tt * 2.6 + u * 4) * .9);
+      }
+      f.atualizar();
+    });
+    var o = a < 0 ? 1 : 1 - fase(a, 2.2, 3.1);
+    mCetim.opacity = o; fitaA.mesh.visible = fitaB.mesh.visible = o > .01;
+    var ks = a < 0 ? 1 : 1 - easeInOut(fase(a, .85, 1.35));
+    no.visible = ks > .01; no.scale.set(1.25 * ks, .95 * ks, .9 * ks); no.position.set(BX, BY + .03 + (1 - ks) * .25, BZ + .03);
+  }
   function construir() {
     montado = true;
     ren = new T.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
@@ -776,15 +845,14 @@ var Caixa3D = (function () {
     /* selo na frente */
     var selo = new T.Mesh(new T.PlaneGeometry(1.15, .75), new T.MeshStandardMaterial({ map: texSelo(), transparent: true, roughness: .45, metalness: .25 }));
     selo.position.set(0, A * .48, P / 2 + .03); base.add(selo);
-    /* fitas de cetim (soltam e voam na abertura) */
-    var lf = .3;
-    function fita(geo, x, y, z, dx, dy, alvo) { var m = malha(geo, mOuro.clone(), x, y, z, alvo, false); m.userData = { p0: m.position.clone(), d: new T.Vector3(dx, dy, 0), r0: m.rotation.z }; fitas.push(m); return m; }
-    fita(new T.BoxGeometry(lf, A, .02), 0, A / 2, P / 2 + .012, -1, .2, grupo);
-    fita(new T.BoxGeometry(lf, A, .02), 0, A / 2, -P / 2 - .012, 1, .2, grupo);
-    fita(new T.BoxGeometry(.02, A, lf), L / 2 + .012, A / 2, 0, 1.4, .3, grupo);
-    fita(new T.BoxGeometry(.02, A, lf), -L / 2 - .012, A / 2, 0, -1.4, .3, grupo);
+    /* fita de cetim: faixa fixa que fica na caixa (como no pacote) */
+    var tCet = texCanvas(8, 64, function (g, w, h) { var gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#c99a45'); gr.addColorStop(.35, '#ecc470'); gr.addColorStop(.5, '#f8dc8c'); gr.addColorStop(.65, '#ecc470'); gr.addColorStop(1, '#c99a45'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+    tCet.encoding = T.sRGBEncoding;
+    mCetim = new T.MeshPhysicalMaterial({ color: 0xe3a93c, map: tCet, metalness: .72, roughness: .34, clearcoat: .15, clearcoatRoughness: .35, envMapIntensity: .8, side: T.DoubleSide, transparent: true });
+    var lf = .3, LT = L + .1, PT = P + .1;
+    malha(new T.BoxGeometry(lf, A, .02), mCetim, 0, A / 2, P / 2 + .012, grupo, false);
+    malha(new T.BoxGeometry(lf, A, .02), mCetim, 0, A / 2, -P / 2 - .012, grupo, false);
 
-    var LT = L + .1, PT = P + .1;
     tampaPiv = new T.Group(); tampaPiv.position.set(0, A - .06, -PT / 2); grupo.add(tampaPiv);
     var tampa = new T.Group(); tampa.position.set(0, 0, PT / 2); tampaPiv.add(tampa);
     malha(new T.BoxGeometry(LT, .07, PT), mChoc, 0, AT - .035, 0, tampa, true);
@@ -793,14 +861,15 @@ var Caixa3D = (function () {
     malha(new T.BoxGeometry(.06, AT, PT), mChoc, LT / 2 - .03, AT / 2, 0, tampa, true);
     malha(new T.BoxGeometry(.06, AT, PT), mChoc, -LT / 2 + .03, AT / 2, 0, tampa, true);
     malha(new T.BoxGeometry(LT - .3, .006, PT - .3), mInterno, 0, AT + .001, 0, tampa, false);
-    fita(new T.BoxGeometry(lf, .02, PT + .02), 0, AT + .01, 0, -.6, .8, tampa);
-    fita(new T.BoxGeometry(LT + .02, .02, lf), 0, AT + .01, 0, .6, .8, tampa);
-    fita(new T.BoxGeometry(lf, AT, .02), 0, AT / 2, PT / 2 + .012, -1, .4, tampa);
-    fita(new T.BoxGeometry(.02, AT, lf), LT / 2 + .012, AT / 2, 0, 1.2, .4, tampa);
-    fita(new T.BoxGeometry(.02, AT, lf), -LT / 2 - .012, AT / 2, 0, -1.2, .4, tampa);
-    /* laço dourado do pacote */
-    laco = new T.Sprite(new T.SpriteMaterial({ map: carregar('laco'), transparent: true, depthWrite: false }));
-    laco.center.set(.5, .25); laco.scale.set(1.75, 1.75 * 300 / 415, 1); laco.position.set(0, AT + .02, .1); tampa.add(laco);
+    malha(new T.BoxGeometry(lf, .02, PT + .02), mCetim, 0, AT + .01, 0, tampa, false);
+    malha(new T.BoxGeometry(lf, AT, .02), mCetim, 0, AT / 2, PT / 2 + .012, tampa, false);
+    malha(new T.BoxGeometry(lf, AT, .02), mCetim, 0, AT / 2, -PT / 2 - .012, tampa, false);
+
+    /* laço de cetim em 3D: desamarra na abertura */
+    VZ = new T.Vector3(0, 0, 1);
+    fitaA = new Fita(64, LARG, mCetim); fitaB = new Fita(64, LARG, mCetim); grupo.add(fitaA.mesh); grupo.add(fitaB.mesh);
+    no = new T.Mesh(new T.SphereGeometry(.19, 24, 18), mCetim); no.castShadow = true; grupo.add(no);
+    arco(-1, 0);
 
     /* luz interna */
     luzIn = new T.PointLight(0xffc469, 0, 3.4, 2); luzIn.position.set(0, A * .9, 0); grupo.add(luzIn);
@@ -816,7 +885,7 @@ var Caixa3D = (function () {
 
     /* fragmentos e partículas */
     var mFrag = new T.MeshPhysicalMaterial({ color: 0x3a1a0c, roughness: .4, clearcoat: .6 });
-    for (var i = 0; i < 16; i++) {
+    for (var i = 0; i < 0; i++) { /* sem pedras flutuando: só brilhos dourados */
       var geo = i % 4 === 0 ? new T.SphereGeometry(.08 + Math.random() * .05, 16, 12) : new T.IcosahedronGeometry(.06 + Math.random() * .07, 0);
       var m = new T.Mesh(geo, i % 5 === 0 ? mOuro : mFrag);
       var ang = Math.random() * Math.PI * 2, rad = 1.6 + Math.random() * 1.2;
@@ -839,17 +908,18 @@ var Caixa3D = (function () {
   }
   function redimensionar() {
     if (!ren || !el3d) return;
-    var w = el3d.clientWidth, h = el3d.clientHeight; if (!w || !h) return;
+    var c = ren.domElement, w = c.clientWidth, h = c.clientHeight, hb = el3d.clientHeight; if (!w || !h || !hb) return;
     ren.setSize(w, h, false); cam.aspect = w / h;
-    var hf = 2 * Math.atan(Math.tan(17 * Math.PI / 180) * cam.aspect);
+    extraTopo = Math.max(0, h - hb) / hb;
+    cam.fov = 2 * Math.atan(Math.tan(17 * Math.PI / 180) * h / hb) * 180 / Math.PI;
+    var hf = 2 * Math.atan(Math.tan(17 * Math.PI / 180) * el3d.clientWidth / hb);
     camZ0 = Math.max(6.6, 3.4 / (2 * Math.tan(hf / 2))); camY0 = camZ0 * .42;
     cam.updateProjectionMatrix();
   }
   function reiniciar() {
     t0 = -1; revelado = false; aoRevelar = null;
     tampaPiv.rotation.x = 0; tampaPiv.position.y = A - .06;
-    laco.position.y = AT + .02; laco.scale.set(1.75, 1.75 * 300 / 415, 1); laco.material.rotation = 0; laco.material.opacity = 1; laco.visible = true;
-    fitas.forEach(function (f) { f.position.copy(f.userData.p0); f.rotation.z = f.userData.r0; f.material.opacity = 1; f.visible = true; });
+    arco(-1, 0);
     luzIn.intensity = 0; brilhoIn.material.opacity = 0; pts.material.opacity = 0;
     frag.forEach(function (f) { f.visible = false; f.position.set(0, .9, 0); f.scale.setScalar(.01); });
     grupo.scale.set(1, 1, 1); grupo.rotation.set(0, -.18, 0);
@@ -864,44 +934,37 @@ var Caixa3D = (function () {
     var a = t0 < 0 ? -1 : tt - t0;
     if (a < 0) {
       grupo.rotation.y = -.18 + Math.sin(tt * .5) * .08;
-      laco.material.rotation = Math.sin(tt * 2.2) * .02;
+      arco(-1, tt);
       cam.position.set(Math.sin(tt * .3) * .2, camY0, camZ0);
     } else {
       var e1 = fase(a, 0, .5), squash = Math.sin(e1 * Math.PI) * .06;
       grupo.scale.set(1 + squash, 1 - squash, 1 + squash);
       grupo.rotation.y += (-.05 - grupo.rotation.y) * .06;
-      var dz = easeInOut(fase(a, 0, 2.2));
+      var dz = easeInOut(fase(a, 0, 2.9));
       cam.position.set(0, camY0 * (1 - .12 * dz), camZ0 * (1 - .16 * dz));
-      laco.material.rotation = Math.sin(a * 24) * .07 * (1 - fase(a, .4, .8));
-      var e2 = easeOut(fase(a, .5, 1.2));
-      laco.position.y = AT + .02 + e2 * 1.5; laco.scale.set(1.75 * (1 + e2 * .35), 1.75 * 300 / 415 * (1 + e2 * .35), 1); laco.material.rotation += e2 * .5;
-      laco.material.opacity = 1 - fase(a, .75, 1.25); laco.visible = laco.material.opacity > .01;
-      fitas.forEach(function (f, k) {
-        var u = f.userData, q = easeInOut(fase(a, .5 + (k % 4) * .04, 1.25));
-        f.position.set(u.p0.x + u.d.x * q * 1.4, u.p0.y + (u.d.y + .6) * q * 1.3, u.p0.z + q * .3);
-        f.rotation.z = u.r0 + u.d.x * q * .9; f.material.opacity = 1 - q; f.visible = f.material.opacity > .01;
-      });
-      var e3 = easeInOut(fase(a, 1.2, 2.2));
+      arco(a, tt);
+      var e3 = easeInOut(fase(a, 1.7, 2.9));
       tampaPiv.rotation.x = -e3 * 1.9; tampaPiv.position.y = A - .06 + e3 * .2;
       luzIn.intensity = e3 * 6 + Math.sin(tt * 6) * .3 * e3; brilhoIn.material.opacity = e3 * .95;
       brilhoIn.scale.set(4.2 + Math.sin(tt * 3) * .15, 2.8 + Math.sin(tt * 2.4) * .12, 1);
       frag.forEach(function (f, k) {
-        var q = easeOut(fase(a, 1.3 + k * .03, 2.6 + k * .03)); f.visible = q > 0;
+        var q = easeOut(fase(a, 1.9 + k * .03, 3.2 + k * .03)); f.visible = q > 0;
         if (!f.visible) return;
         var u = f.userData, fl = Math.sin(tt * 1.3 + u.fase) * .08;
         f.position.set(u.alvo.x * q, .9 + (u.alvo.y - .9) * q + fl, u.alvo.z * q);
         f.scale.setScalar(Math.max(.01, q)); f.rotation.set(tt * u.rot.x, tt * u.rot.y, tt * u.rot.z);
       });
-      if (!revelado && a >= 2.2) { revelado = true; if (aoRevelar) aoRevelar(); }
-      var e4 = fase(a, 1.2, 4.0), p = pts.geometry.attributes.position.array;
-      pts.material.opacity = Math.min(1, fase(a, 1.2, 1.6)) * (1 - fase(a, 3.4, 5.5)) * .95 + (a > 5.5 ? .25 : 0);
+      if (!revelado && a >= 2.9) { revelado = true; if (aoRevelar) aoRevelar(); }
+      var e4 = fase(a, 1.7, 4.5), p = pts.geometry.attributes.position.array;
+      pts.material.opacity = Math.min(1, fase(a, 1.7, 2.1)) * (1 - fase(a, 4.1, 6.2)) * .95 + (a > 6.2 ? .25 : 0);
       for (var j = 0, n = ptsVel.length; j < n; j++) {
         var v = ptsVel[j], s = e4 * 1.6, w = (j % 7) / 7;
         p[j * 3] = v[0] * s * (1 + w * .3); p[j * 3 + 1] = 1.1 + v[1] * s - 1.1 * s * s * .35 + Math.sin(tt + j) * .03 * e4; p[j * 3 + 2] = v[2] * s;
       }
       pts.geometry.attributes.position.needsUpdate = true;
     }
-    cam.lookAt(0, .62, 0);
+    var dist = Math.sqrt(cam.position.z * cam.position.z + Math.pow(cam.position.y - .62, 2));
+    cam.lookAt(0, .62 + extraTopo * Math.tan(17 * Math.PI / 180) * dist, 0);
     ren.render(cena, cam);
   }
   return {
@@ -914,7 +977,7 @@ var Caixa3D = (function () {
     },
     abrir: function (revelar) {
       aoRevelar = revelar; t0 = relogio.getElapsedTime();
-      setTimeout(Som.papel, 480); setTimeout(Som.fita, 620); setTimeout(Som.tampa, 1200);
+      setTimeout(Som.papel, 480); setTimeout(Som.fita, 800); setTimeout(Som.tampa, 1700);
     },
     parar: function () { cancelAnimationFrame(raf); raf = 0; if (relogio) relogio.stop(); }
   };
