@@ -748,7 +748,7 @@ var Caixa3D = (function () {
   }
   function malha(geo, mat, x, y, z, alvo, sombra) { var m = new T.Mesh(geo, mat); m.position.set(x, y, z); if (sombra) { m.castShadow = true; m.receiveShadow = true; } alvo.add(m); return m; }
 
-  var LIDY = A - .06 + AT, BX = 0, BY = LIDY + .045, BZ = .1, LARG = .125, extraTopo = 0;
+  var LIDY = A - .06 + AT, BX = 0, BY = LIDY + .045, BZ = .1, LARG = .145, extraTopo = 0;
   var VZ, VY;
   /* Fita de cetim: superfície 3D com largura, pregas e ponta em V.
      Geometria deformada a cada quadro; sem sprites ou GIF. */
@@ -845,7 +845,7 @@ var Caixa3D = (function () {
         var u=i/(no.N-1),ph=(u*1.04-.12)*Math.PI*2*(1-un)+un*(u-.5)*1.4;
         var cy=BY+.045-.025*un,cz=BZ+.055,rx=.048*(1-.68*un);
         no.P[i].set(BX+slide*1.45+un*.10*(u-.5),cy+Math.cos(ph)*rx,cz+Math.sin(ph)*.063*(1-.50*un));
-        no.R[i].set(0,Math.cos(ph),Math.sin(ph));no.tw[i]=0;no.w[i]=.092*(1-.30*un);
+        no.R[i].set(0,Math.cos(ph),Math.sin(ph));no.tw[i]=0;no.w[i]=.105*(1-.30*un);
       }
       no.mesh.material.opacity=1-fase(t,1.38,1.55);
       no.atualizar();
@@ -954,7 +954,7 @@ var Caixa3D = (function () {
     fitaA=new Fita(96,LARG,cetimLaco,true);fitaB=new Fita(96,LARG,cetimLaco,true);
     grupo.add(fitaA.mesh);grupo.add(fitaB.mesh);
     var matNo=cetimLaco.clone();matNo.transparent=true;douradoCetim(matNo);
-    no=new Fita(36,.092,matNo,false);grupo.add(no.mesh);
+    no=new Fita(36,.105,matNo,false);grupo.add(no.mesh);
     arco(-1,0);
 
     /* luz interna */
