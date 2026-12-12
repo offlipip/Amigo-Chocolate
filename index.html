@@ -16,7 +16,7 @@ p{margin:0}
 [hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--ouro);outline-offset:3px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){.flut,.ouro::after,.gomos i.atual,.surge,.gota,.escorre{animation:none!important}}
 </style>
 </head>
 <body>
@@ -400,7 +400,6 @@ function chamar(nome, args, botao, depois, falhou) {
 function iniciarFundo() {
   var lado = celular ? 'mobile' : 'desktop';
   $('palco').style.backgroundImage = 'url(' + MIDIA + 'img/poster-' + lado + '.jpg)';
-  if (poucoMovimento) return;
   var vf = $('vFundo'), vi = $('vIntro'), trocou = false;
   var tocar = function (v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
   var trocar = function () { if (trocou) return; trocou = true; vf.classList.add('on'); tocar(vf); setTimeout(function () { vi.classList.remove('on'); }, 300); };
@@ -658,7 +657,6 @@ function prepararRevelacao() {
   $('revTitulo').textContent = 'Sua surpresa está pronta!'; $('revSub').textContent = 'Toque na caixa para revelar.';
   $('revTitulo').style.opacity = 1; $('revSub').style.opacity = 1;
   mostrar('revelar'); scrollTo(0, 0);
-  if (poucoMovimento) { revelarDireto(); return; }
   escolherCaixa(function (tipo) {
     Caixa = tipo === 'video' ? CaixaVideo : (tipo === '3d' ? Caixa3D : null);
     if (Caixa) { try { Caixa.montar($('cena')); } catch (e) { Caixa = null; revelarDireto(); } } else revelarDireto();
