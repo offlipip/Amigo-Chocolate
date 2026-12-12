@@ -21,15 +21,17 @@ jobs:
             case "$nome" in \#*) continue;; esac
             curl -fL --retry 3 -A "Mozilla/5.0" -o "brutos/$nome.mp4" "$url"
           done < fontes.txt
+          M="scale=720:1280:force_original_aspect_ratio=increase,crop=720:1280"
+          D="scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080"
           laco() {
-            D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$1")
-            O=$(python3 -c "print(round($D-2,3))")
+            DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$1")
+            O=$(python3 -c "print(round($DUR-2,3))")
             ffmpeg -y -v error -i "$1" -filter_complex "[0:v]$3,fps=30,split[x][y];[x]trim=0:1,setpts=PTS-STARTPTS[a];[y]trim=1,setpts=PTS-STARTPTS[b];[b][a]xfade=transition=fade:duration=1:offset=$O,format=yuv420p[v]" -map "[v]" -an -c:v libx264 -preset slow -crf $4 -maxrate $5 -bufsize $5 -movflags +faststart "$2"
           }
-          laco brutos/fundo.mp4 video/fundo-mobile.mp4 "scale=-2:1280,crop=720:1280" 28 2600k
-          laco brutos/fundo.mp4 video/fundo-desktop.mp4 "scale=1920:-2,crop=1920:1080" 29 3200k
-          ffmpeg -y -v error -i brutos/intro.mp4 -t 8 -vf "scale=-2:1280,crop=720:1280,fps=30,format=yuv420p" -an -c:v libx264 -preset slow -crf 28 -maxrate 2600k -bufsize 2600k -movflags +faststart video/intro-mobile.mp4
-          ffmpeg -y -v error -i brutos/intro.mp4 -t 8 -vf "scale=1920:-2,crop=1920:1080,fps=30,format=yuv420p" -an -c:v libx264 -preset slow -crf 29 -maxrate 3200k -bufsize 3200k -movflags +faststart video/intro-desktop.mp4
+          laco brutos/fundo.mp4 video/fundo-mobile.mp4 "$M" 28 2600k
+          laco brutos/fundo.mp4 video/fundo-desktop.mp4 "$D" 29 3200k
+          ffmpeg -y -v error -i brutos/intro.mp4 -t 8 -vf "$M,fps=30,format=yuv420p" -an -c:v libx264 -preset slow -crf 28 -maxrate 2600k -bufsize 2600k -movflags +faststart video/intro-mobile.mp4
+          ffmpeg -y -v error -i brutos/intro.mp4 -t 8 -vf "$D,fps=30,format=yuv420p" -an -c:v libx264 -preset slow -crf 29 -maxrate 3200k -bufsize 3200k -movflags +faststart video/intro-desktop.mp4
           ffmpeg -y -v error -ss 1.5 -i video/fundo-mobile.mp4 -frames:v 1 -q:v 4 img/poster-mobile.jpg
           ffmpeg -y -v error -ss 1.5 -i video/fundo-desktop.mp4 -frames:v 1 -q:v 4 img/poster-desktop.jpg
           rm -rf brutos
