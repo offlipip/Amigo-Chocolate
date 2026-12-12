@@ -163,7 +163,7 @@ input[type=date]{color-scheme:dark;min-height:52px}
 .estado .btn{min-height:40px;font-size:.9rem;padding:6px 12px}
 </style>
 <style>.preview-bar{position:relative;z-index:10;max-width:540px;margin:10px auto 0;padding:10px 12px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.preview-bar button{font:600 14px var(--texto);padding:10px 15px;border-radius:10px;border:1px solid #b98c59;background:#392015;color:#fff0d9;cursor:pointer}.preview-bar button[aria-pressed=true]{background:#e4b75f;color:#2a140a}.preview-note{font:13px var(--texto);text-align:center;width:100%;color:#efd8bb}.palco{background:radial-gradient(ellipse at 50% 70%,#75482d,#291209 70%)}#revelar .tt{font-family:var(--titulo)}#erro{margin:10px auto;max-width:540px}main{padding-top:8px}</style>
-</head><body><div class="palco"></div><div class="veu"></div><svg width="0" height="0" style="position:absolute" aria-hidden="true">
+</head><body><div class="palco" id="palco"><video id="vFundo" muted loop playsinline preload="metadata"></video></div><div class="veu"></div><svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <radialGradient id="trufa" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#9a5b3d"/><stop offset=".45" stop-color="#4f2717"/><stop offset="1" stop-color="#1c0a05"/></radialGradient>
     <radialGradient id="trufaB" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#fffaf0"/><stop offset=".6" stop-color="#ecd5b4"/><stop offset="1" stop-color="#a88a64"/></radialGradient>
@@ -206,6 +206,13 @@ input[type=date]{color-scheme:dark;min-height:52px}
 var MIDIA = 'https://offlipip.github.io/Amigo-Chocolate/';
 var celular=Math.min(screen.width,screen.height)<700||innerWidth<700;
 var Som={papel:function(){},fita:function(){},tampa:function(){}};
+(function(){var lado=celular?'mobile':'desktop',palco=document.getElementById('palco'),v=document.getElementById('vFundo');
+palco.style.backgroundImage='url('+MIDIA+'img/poster-'+lado+'.jpg)';
+v.src=MIDIA+'video/fundo-'+lado+'.mp4';v.muted=true;
+function play(){var p=v.play();if(p&&p.catch)p.catch(function(){});}
+v.addEventListener('playing',function(){v.classList.add('on');});
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){v.addEventListener('canplay',play,{once:true});document.addEventListener('pointerdown',play,{once:true});}
+})();
 var CaixaOriginal = (function () {
   var T, ren, cena, cam, relogio, raf = 0, montado = false, el3d;
   var grupo, tampaPiv, fitaA, fitaB, no, mCetim, luzIn, brilhoIn, frag = [], bombons = [], pts, ptsVel, chaoBase, chaoGeo;
