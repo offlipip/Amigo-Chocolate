@@ -1,0 +1,11 @@
+img:
+total 68
+-rw-r--r-- 1 runner runner 44445 Dec 12 04:11 poster-desktop.jpg
+-rw-r--r-- 1 runner runner 22496 Dec 12 04:11 poster-mobile.jpg
+
+video:
+total 3280
+-rw-r--r-- 1 runner runner  863822 Dec 12 04:11 fundo-desktop.mp4
+-rw-r--r-- 1 runner runner  560524 Dec 12 04:11 fundo-mobile.mp4
+-rw-r--r-- 1 runner runner 1338792 Dec 12 04:11 intro-desktop.mp4
+-rw-r--r-- 1 runner runner  589852 Dec 12 04:11 intro-mobile.mp4
