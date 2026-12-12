@@ -30,8 +30,8 @@ jobs:
           }
           laco brutos/fundo.mp4 video/fundo-mobile.mp4 "$M" 28 2600k
           laco brutos/fundo.mp4 video/fundo-desktop.mp4 "$D" 29 3200k
-          ffmpeg -y -v error -i brutos/intro.mp4 -t 8 -vf "$M,fps=30,format=yuv420p" -an -c:v libx264 -preset slow -crf 28 -maxrate 2600k -bufsize 2600k -movflags +faststart video/intro-mobile.mp4
-          ffmpeg -y -v error -i brutos/intro.mp4 -t 8 -vf "$D,fps=30,format=yuv420p" -an -c:v libx264 -preset slow -crf 29 -maxrate 3200k -bufsize 3200k -movflags +faststart video/intro-desktop.mp4
+          ffmpeg -y -v error -i brutos/intro.mp4 -t 8 -vf "$M,fps=30,format=yuv420p" -an -c:v libx264 -preset slow -crf 20 -maxrate 6000k -bufsize 6000k -movflags +faststart video/intro-mobile.mp4
+          ffmpeg -y -v error -i brutos/intro.mp4 -t 8 -vf "$D,fps=30,format=yuv420p" -an -c:v libx264 -preset slow -crf 21 -maxrate 10000k -bufsize 10000k -movflags +faststart video/intro-desktop.mp4
           ffmpeg -y -v error -ss 1.5 -i video/fundo-mobile.mp4 -frames:v 1 -q:v 4 img/poster-mobile.jpg
           ffmpeg -y -v error -ss 1.5 -i video/fundo-desktop.mp4 -frames:v 1 -q:v 4 img/poster-desktop.jpg
           rm -rf brutos
