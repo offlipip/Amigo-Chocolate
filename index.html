@@ -748,7 +748,7 @@ var Caixa3D = (function () {
   }
   function malha(geo, mat, x, y, z, alvo, sombra) { var m = new T.Mesh(geo, mat); m.position.set(x, y, z); if (sombra) { m.castShadow = true; m.receiveShadow = true; } alvo.add(m); return m; }
 
-  var LIDY = A - .06 + AT, BX = 0, BY = LIDY + .045, BZ = .1, LARG = .36, extraTopo = 0;
+  var LIDY = A - .06 + AT, BX = 0, BY = LIDY + .045, BZ = .1, LARG = .22, extraTopo = 0;
   var VZ, VY;
   /* Fita de cetim: superfície 3D com largura, pregas e ponta em V.
      Geometria deformada a cada quadro; sem sprites ou GIF. */
@@ -778,8 +778,8 @@ var Caixa3D = (function () {
         side.crossVectors(tg,nn).normalize();
         for(var j=0;j<W;j++){
           var s=2*j/(W-1)-1, k=(i*W+j)*3;
-          var pleat=(.028*(1-s*s)+.012*Math.cos(s*Math.PI*2.0)*Math.pow(1-u,2))*Math.min(1,f.w[i]/.25);
-          var cut=ponta ? .13*Math.pow(fase(u,.86,1),2)*(1-Math.abs(s)) : 0;
+          var pleat=(.005*(1-s*s)+.002*Math.cos(s*Math.PI*2.0)*Math.pow(1-u,2))*Math.min(1,f.w[i]/.22);
+          var cut=ponta ? .085*Math.pow(fase(u,.86,1),2)*(1-Math.abs(s)) : 0;
           v.copy(p).addScaledVector(side,s*f.w[i]/2).addScaledVector(nn,pleat).addScaledVector(tg,-cut);
           pos[k]=v.x;pos[k+1]=v.y;pos[k+2]=v.z;
         }
@@ -806,7 +806,9 @@ var Caixa3D = (function () {
     var p=posesFita[k],q=posesFita[k+1],m=easeInOut(fase(t,p.t,q.t));
     return new T.CatmullRomCurve3(p.p.map(function(v,i){
       var w=q.p[i],x=v[0]+(w[0]-v[0])*m,y=v[1]+(w[1]-v[1])*m,z=v[2]+(w[2]-v[2])*m;
-      return new T.Vector3(BX+sx*x,Math.max(.055,BY+y),BZ+z);
+      /* Perfil mais delicado enquanto atado; trajetória final permanece igual. */
+      var atado=1-easeInOut(fase(t,.38,1.24));
+      return new T.Vector3(BX+sx*x*(1-.09*atado),Math.max(.055,BY+y*(1-.18*atado)),BZ+z);
     }),false,'centripetal');
   }
   function arco(a,tt){
@@ -835,9 +837,9 @@ var Caixa3D = (function () {
     if(no.mesh.visible){
       for(var i=0;i<no.N;i++){
         var u=i/(no.N-1),ph=(u*1.04-.12)*Math.PI*2*(1-un)+un*(u-.5)*1.4;
-        var cy=BY+.10-.045*un,cz=BZ+.055,rx=.13*(1-.68*un);
-        no.P[i].set(BX+slide*1.45+un*.10*(u-.5),cy+Math.cos(ph)*rx,cz+Math.sin(ph)*.14*(1-.50*un));
-        no.R[i].set(0,Math.cos(ph),Math.sin(ph));no.tw[i]=0;no.w[i]=.26*(1-.30*un);
+        var cy=BY+.075-.035*un,cz=BZ+.055,rx=.082*(1-.68*un);
+        no.P[i].set(BX+slide*1.45+un*.10*(u-.5),cy+Math.cos(ph)*rx,cz+Math.sin(ph)*.095*(1-.50*un));
+        no.R[i].set(0,Math.cos(ph),Math.sin(ph));no.tw[i]=0;no.w[i]=.155*(1-.30*un);
       }
       no.mesh.material.opacity=1-fase(t,1.38,1.55);
       no.atualizar();
@@ -903,20 +905,14 @@ var Caixa3D = (function () {
 
     /* laço de cetim em 3D: desamarra na abertura */
     /* Material separado: não altera as faixas e texturas originais da caixa. */
-    var trama=texCanvas(256,128,function(g,w,h){
-      var im=g.createImageData(w,h);
-      for(var y=0;y<h;y++)for(var x=0;x<w;x++){
-        var i=(y*w+x)*4,v=128+9*Math.sin(x*Math.PI/2)+5*Math.sin(y*Math.PI/2)+3*Math.sin((x+y)*Math.PI/3);
-        im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255;
-      }
-      g.putImageData(im,0,0);
-    });
-    trama.wrapS=trama.wrapT=T.RepeatWrapping;trama.repeat.set(4,1);
-    var cetimLaco=new T.MeshPhysicalMaterial({color:0xe7b651,metalness:.48,roughness:.32,clearcoat:.24,clearcoatRoughness:.32,envMapIntensity:1.05,side:T.DoubleSide,bumpMap:trama,bumpScale:.009});
+    /* Mesmo dourado, mapa e parâmetros de cetim das faixas originais.
+       Cópia independente: a opacidade das faixas não afeta o laço. */
+    var cetimLaco=mCetim.clone();
+    cetimLaco.opacity=1; cetimLaco.transparent=false;
     fitaA=new Fita(96,LARG,cetimLaco,true);fitaB=new Fita(96,LARG,cetimLaco,true);
     grupo.add(fitaA.mesh);grupo.add(fitaB.mesh);
     var matNo=cetimLaco.clone();matNo.transparent=true;
-    no=new Fita(36,.26,matNo,false);grupo.add(no.mesh);
+    no=new Fita(36,.155,matNo,false);grupo.add(no.mesh);
     arco(-1,0);
 
     /* luz interna */
