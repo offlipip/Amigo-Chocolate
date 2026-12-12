@@ -911,29 +911,40 @@ var Caixa3D = (function () {
        Cópia independente: a opacidade das faixas não afeta o laço. */
     var cetimLaco=mCetim.clone();
     cetimLaco.opacity=1; cetimLaco.transparent=false;
-    cetimLaco.roughness=.48; cetimLaco.clearcoat=.02;
-    cetimLaco.envMapIntensity=.40;
-    /* V4: dourado cobre/âmbar amostrado da faixa ORIGINAL da caixa.
-       Paleta sRGB de referência: sombra #824108, centro #B36B15,
-       reflexo #D18C28, brilho máximo #DDA34D.
-       A rampa é linearizada para o outputEncoding sRGB do renderer.
-       Somente a cor do laço muda, sem alterar geometria ou movimento. */
+    cetimLaco.roughness=.27; cetimLaco.metalness=.58;
+    cetimLaco.clearcoat=.13; cetimLaco.clearcoatRoughness=.24;
+    cetimLaco.envMapIntensity=.90;
+    /* V5: cetim dourado inspirado na fotografia do usuário.
+       Base bronze, meios-tons dourados e reflexos especulares champanhe.
+       Os reflexos acompanham as normais da malha e mudam durante a animação.
+       As duas luzes virtuais de estúdio afetam somente o laço. */
     function douradoCetim(mat){
       mat.onBeforeCompile=function(shader){
         shader.fragmentShader=shader.fragmentShader.replace('#include <tonemapping_fragment>',[
           '#include <tonemapping_fragment>',
           'float acLum = clamp(dot(gl_FragColor.rgb, vec3(0.2126,0.7152,0.0722)),0.0,1.0);',
-          'vec3 acDark = vec3(0.223228,0.052861,0.002428);',
-          'vec3 acMid = vec3(0.450786,0.147027,0.007499);',
-          'vec3 acHigh = vec3(0.637597,0.262251,0.021219);',
-          'vec3 acShine = vec3(0.723055,0.366253,0.074214);',
-          'vec3 acGold = mix(acDark, acMid, smoothstep(0.04,0.55,acLum));',
-          'acGold = mix(acGold, acHigh, smoothstep(0.55,0.91,acLum));',
-          'acGold = mix(acGold, acShine, smoothstep(0.91,1.0,acLum));',
+          'vec3 acN = normalize(normal);',
+          'vec3 acV = normalize(vViewPosition);',
+          'vec3 acL1 = normalize(mat3(viewMatrix)*vec3(-2.8,4.0,4.5));',
+          'vec3 acL2 = normalize(mat3(viewMatrix)*vec3(3.4,2.8,1.5));',
+          'float acD1 = max(dot(acN,normalize(acV+acL1)),0.0);',
+          'float acD2 = max(dot(acN,normalize(acV+acL2)),0.0);',
+          'float acBroad = max(pow(acD1,10.0),0.72*pow(acD2,14.0));',
+          'float acSpec = max(pow(acD1,40.0),0.65*pow(acD2,52.0));',
+          'vec3 acDark = vec3(0.152926,0.046665,0.004025);',
+          'vec3 acMid = vec3(0.371238,0.168269,0.030713);',
+          'vec3 acLight = vec3(0.651406,0.412543,0.144128);',
+          'vec3 acShine = vec3(0.854993,0.651406,0.327778);',
+          'vec3 acGlint = vec3(1.000000,0.871367,0.558340);',
+          'float acShade = 0.22 + 0.78*sqrt(acLum);',
+          'vec3 acGold = mix(acDark, acMid, smoothstep(0.10,0.63,acShade));',
+          'acGold = mix(acGold, acLight, smoothstep(0.53,0.96,acShade)*0.78);',
+          'acGold = mix(acGold, acShine, acBroad*0.73);',
+          'acGold = mix(acGold, acGlint, acSpec*0.84);',
           'gl_FragColor.rgb = acGold;'
         ].join('\n'));
       };
-      mat.customProgramCacheKey=function(){return 'ac-satin-gold-v4';};
+      mat.customProgramCacheKey=function(){return 'ac-satin-gold-v5';};
     }
     douradoCetim(cetimLaco);
     fitaA=new Fita(96,LARG,cetimLaco,true);fitaB=new Fita(96,LARG,cetimLaco,true);
