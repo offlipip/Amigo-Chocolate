@@ -276,10 +276,17 @@ input[type=date]{color-scheme:dark;min-height:52px}
 .depois.ver{opacity:1}
 #combRev{color:var(--suave);text-shadow:0 2px 8px #000}
 #revelar .tt,#revelar .st{position:relative;z-index:3}
+#revSub{max-height:64px;overflow:hidden;transition:opacity .4s,max-height .45s,margin-top .45s}
+#segredoMascote{position:relative;z-index:4;max-height:0;overflow:hidden;opacity:0;visibility:hidden;pointer-events:none;transition:max-height .55s ease,opacity .45s ease,visibility .55s}
+#segredoMascote img{display:block;width:clamp(100px,30vw,148px);height:auto;margin:6px auto 18px}
+#revelar.com-segredo #revSub{max-height:0;margin-top:0;opacity:0}
+#revelar.com-segredo #segredoMascote{max-height:170px;opacity:1;visibility:visible}
+@media(prefers-reduced-motion:reduce){#revSub,#segredoMascote{transition:none}}
 </style>
 <section id="revelar" hidden>
   <p class="tt" id="revTitulo">Sua surpresa está pronta!</p>
   <p class="st" id="revSub">Toque na caixa para revelar.</p>
+  <div id="segredoMascote" aria-hidden="true"><img src="https://offlipip.github.io/Amigo-Chocolate/arte/mascote_shhh.webp" width="420" height="379" alt="Shhhhhh! Bombom pedindo silêncio." decoding="async"></div>
   <div class="cena3d" id="cena" role="button" tabindex="0" aria-label="Abrir a caixa de bombons">
     <div class="cartao" id="cartao" aria-live="polite">
       <svg class="topoB" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#2b130a"/><circle cx="50" cy="50" r="44" fill="none" stroke="url(#ouroG)" stroke-width="5"/><circle cx="50" cy="50" r="36" fill="none" stroke="#d9b06a" stroke-width="1.5" opacity=".7"/><use href="#cacau" x="30" y="25" width="40" height="50" color="#e9c27a"/></svg>
@@ -633,14 +640,19 @@ function prepararRevelacao() {
   $('cartao').classList.remove('ver'); $('depois').classList.remove('ver'); $('combRev').hidden = true;
   $('revTitulo').textContent = 'Sua surpresa está pronta!'; $('revSub').textContent = 'Toque na caixa para revelar.';
   $('revTitulo').style.opacity = 1; $('revSub').style.opacity = 1;
+  $('revelar').classList.remove('com-segredo'); $('segredoMascote').setAttribute('aria-hidden', 'true');
   mostrar('revelar'); scrollTo(0, 0);
   escolherCaixa(function (tipo) {
     Caixa = tipo === 'video' ? CaixaVideo : (tipo === '3d' ? Caixa3D : null);
     if (Caixa) { try { Caixa.montar($('cena')); } catch (e) { Caixa = null; revelarDireto(); } } else revelarDireto();
   });
 }
+function mostrarSegredo() {
+  $('revTitulo').textContent = 'Guarde segredo'; $('revTitulo').style.opacity = 1; $('revSub').style.opacity = 0;
+  $('revelar').classList.add('com-segredo'); $('segredoMascote').setAttribute('aria-hidden', 'false');
+}
 function revelarDireto() {
-  $('revTitulo').textContent = 'Guarde segredo'; $('revSub').style.opacity = 0;
+  mostrarSegredo();
   $('cartao').classList.add('ver'); $('depois').classList.add('ver'); $('combRev').hidden = !$('combRev').textContent; aberta = true;
 }
 function escolherCaixa(pronto) {
@@ -668,7 +680,7 @@ function abrirCaixa() {
   document.body.classList.add('foco');
   Caixa.abrir(function () {
     Som.revela();
-    $('revTitulo').textContent = 'Guarde segredo'; $('revTitulo').style.opacity = 1;
+    mostrarSegredo();
     $('cartao').classList.add('ver');
     setTimeout(function () { $('depois').classList.add('ver'); $('combRev').hidden = !$('combRev').textContent; document.body.classList.remove('foco'); aberta = true; abrindo = false; }, 1300);
   });
