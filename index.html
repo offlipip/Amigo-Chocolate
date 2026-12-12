@@ -806,9 +806,13 @@ var Caixa3D = (function () {
     var p=posesFita[k],q=posesFita[k+1],m=easeInOut(fase(t,p.t,q.t));
     return new T.CatmullRomCurve3(p.p.map(function(v,i){
       var w=q.p[i],x=v[0]+(w[0]-v[0])*m,y=v[1]+(w[1]-v[1])*m,z=v[2]+(w[2]-v[2])*m;
-      /* Perfil mais delicado enquanto atado; trajetória final permanece igual. */
+      /* V6: amplia somente as laçadas (não a largura da fita, nó ou pontas).
+         25% na horizontal e 38% na altura; transição contínua para a trajetória V5. */
       var atado=1-easeInOut(fase(t,.38,1.24));
-      return new T.Vector3(BX+sx*x*(1-.09*atado),Math.max(.055,BY+y*(1-.18*atado)),BZ+z);
+      var loop=(i<7 ? 1 : 0)*atado;
+      var xx=x*(1-.09*atado)*(1+.25*loop);
+      var yy=y*(1-.18*atado)*(1+.38*loop);
+      return new T.Vector3(BX+sx*xx,Math.max(.055,BY+yy),BZ+z);
     }),false,'centripetal');
   }
   function arco(a,tt){
@@ -911,11 +915,11 @@ var Caixa3D = (function () {
        Cópia independente: a opacidade das faixas não afeta o laço. */
     var cetimLaco=mCetim.clone();
     cetimLaco.opacity=1; cetimLaco.transparent=false;
-    cetimLaco.roughness=.27; cetimLaco.metalness=.58;
-    cetimLaco.clearcoat=.13; cetimLaco.clearcoatRoughness=.24;
-    cetimLaco.envMapIntensity=.90;
-    /* V5: cetim dourado inspirado na fotografia do usuário.
-       Base bronze, meios-tons dourados e reflexos especulares champanhe.
+    cetimLaco.roughness=.32; cetimLaco.metalness=.58;
+    cetimLaco.clearcoat=.08; cetimLaco.clearcoatRoughness=.30;
+    cetimLaco.envMapIntensity=.72;
+    /* V6: cetim dourado, sem reflexos esbranquiçados.
+       Base bronze, meios-tons dourados e reflexos especulares ouro saturado.
        Os reflexos acompanham as normais da malha e mudam durante a animação.
        As duas luzes virtuais de estúdio afetam somente o laço. */
     function douradoCetim(mat){
@@ -931,20 +935,20 @@ var Caixa3D = (function () {
           'float acD2 = max(dot(acN,normalize(acV+acL2)),0.0);',
           'float acBroad = max(pow(acD1,10.0),0.72*pow(acD2,14.0));',
           'float acSpec = max(pow(acD1,40.0),0.65*pow(acD2,52.0));',
-          'vec3 acDark = vec3(0.152926,0.046665,0.004025);',
-          'vec3 acMid = vec3(0.371238,0.168269,0.030713);',
-          'vec3 acLight = vec3(0.651406,0.412543,0.144128);',
-          'vec3 acShine = vec3(0.854993,0.651406,0.327778);',
-          'vec3 acGlint = vec3(1.000000,0.871367,0.558340);',
+          'vec3 acDark = vec3(0.174647,0.051269,0.004777);',
+          'vec3 acMid = vec3(0.417885,0.177888,0.021219);',
+          'vec3 acLight = vec3(0.617207,0.304987,0.042311);',
+          'vec3 acShine = vec3(0.783538,0.417885,0.066626);',
+          'vec3 acGlint = vec3(0.871367,0.508881,0.097587);',
           'float acShade = 0.22 + 0.78*sqrt(acLum);',
           'vec3 acGold = mix(acDark, acMid, smoothstep(0.10,0.63,acShade));',
           'acGold = mix(acGold, acLight, smoothstep(0.53,0.96,acShade)*0.78);',
-          'acGold = mix(acGold, acShine, acBroad*0.73);',
-          'acGold = mix(acGold, acGlint, acSpec*0.84);',
+          'acGold = mix(acGold, acShine, acBroad*0.58);',
+          'acGold = mix(acGold, acGlint, acSpec*0.42);',
           'gl_FragColor.rgb = acGold;'
         ].join('\n'));
       };
-      mat.customProgramCacheKey=function(){return 'ac-satin-gold-v5';};
+      mat.customProgramCacheKey=function(){return 'ac-satin-gold-v6';};
     }
     douradoCetim(cetimLaco);
     fitaA=new Fita(96,LARG,cetimLaco,true);fitaB=new Fita(96,LARG,cetimLaco,true);
